@@ -1,0 +1,32 @@
+{
+  "project": "madjson",
+  "version": 1.0,
+  "active": true,
+  "deprecated": false,
+  "maintainer": null,
+  "stats": {
+    "stars": 42,
+    "negative": -17.5,
+    "scientific": 6.022e23,
+    "small_exp": 1.5e-4
+  },
+  "tags": ["cpp", "json", "parser"],
+  "matrix": [
+    [1, 2, 3],
+    [4, 5, 6]
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Alice",
+      "roles": ["admin", "dev"],
+      "meta": {}
+    },
+    {
+      "id": 2,
+      "name": "Bob",
+      "roles": [],
+      "meta": null
+    }
+  ]
+}
