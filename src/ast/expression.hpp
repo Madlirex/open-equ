@@ -65,15 +65,22 @@ protected:
     [[nodiscard]] std::unique_ptr<json::JsonObject> make_definition_json(std::string_view type_name) const;
 
 private:
-    [[nodiscard]] static uint64_t next_uid() noexcept
+    static std::atomic<uint64_t>& uid_counter() noexcept
     {
         static std::atomic<uint64_t> counter {1};
-        return counter.fetch_add(1, std::memory_order::relaxed);
+        return counter;
+    }
+
+    [[nodiscard]] static uint64_t next_uid() noexcept
+    {
+        return uid_counter().fetch_add(1, std::memory_order::relaxed);
     }
 
     static void ensure_min_uid(const uint64_t value) noexcept
     {
-
+        uint64_t current = uid_counter().load(std::memory_order::relaxed);
+        while (current < value && !uid_counter().compare_exchange_weak(current, value, std::memory_order::relaxed))
+        {}
     }
 };
 
