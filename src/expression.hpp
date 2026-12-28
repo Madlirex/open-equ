@@ -12,6 +12,8 @@ struct Expression
 {
     virtual ~Expression() = default;
 
+    [[nodiscard]] constexpr virtual int precedence() const { return 100; }
+
     [[nodiscard]] virtual double evaluate() const = 0;
     [[nodiscard]] virtual std::string to_string() const = 0;
     [[nodiscard]] virtual std::unique_ptr<json::JsonNode> to_json() const = 0;
@@ -42,7 +44,8 @@ struct Symbol : Expression
     std::string subscript;
     std::string superscript;
 
-    explicit Symbol(std::string sym_name, const double val = 0.0) : uid(next_uid()), value(val), name(std::move(sym_name)) {}
+    explicit Symbol(std::string sym_name, const double val = 0.0) : uid(next_uid()), value(val),
+                                                                    name(std::move(sym_name)) {}
 
     AST_EXPRESSION_OVERRIDES;
 
@@ -80,18 +83,22 @@ struct BinaryOp : Expression
 
     explicit BinaryOp(ExprPtr left, ExprPtr right) : lhs(std::move(left)), rhs(std::move(right)) {}
 
-    [[nodiscard]]
+    [[nodiscard]] std::string to_string() const override;
+    [[nodiscard]] std::unique_ptr<json::JsonNode> to_json() const override;
+
+    [[nodiscard]] constexpr virtual std::string_view op_symbol() const = 0;
+    [[nodiscard]] constexpr virtual std::string_view op_name() const = 0;
 
     [[nodiscard]] virtual ExprPtr invert_left(ExprPtr y, ExprPtr b) const = 0;
     [[nodiscard]] virtual ExprPtr invert_right(ExprPtr y, ExprPtr a) const = 0;
-
-protected:
-    [[nodiscard]] std::unique_ptr<json::JsonObject> make_json(std::string_view op_name) const;
 };
 
 #define AST_BINARY_OP_OVERRIDES                                                 \
     using BinaryOp::BinaryOp;                                                   \
-    AST_EXPRESSION_OVERRIDES;                                                   \
+    [[nodiscard]] double evaluate() const override;                             \
+    [[nodiscard]] constexpr int precedence() const override;                    \
+    [[nodiscard]] constexpr std::string_view op_symbol() const override;             \
+    [[nodiscard]] constexpr std::string_view op_name() const override;               \
     [[nodiscard]] ExprPtr invert_left(ExprPtr y, ExprPtr b) const override;     \
     [[nodiscard]] ExprPtr invert_right(ExprPtr y, ExprPtr a) const override
 

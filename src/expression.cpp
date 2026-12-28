@@ -60,27 +60,59 @@ std::unique_ptr<JsonObject> Variable::to_definition_json() const { return make_d
 
 //region Binary-Op
 
-std::unique_ptr<JsonObject> BinaryOp::make_json(const std::string_view op_name) const
+std::unique_ptr<JsonNode> BinaryOp::to_json() const
 {
     auto obj {std::make_unique<JsonObject>()};
 
-    add_field(*obj, "op", std::string(op_name));
+    add_field(*obj, "op", op_name());
     obj->fields.emplace("lhs", lhs->to_json());
     obj->fields.emplace("rhs", rhs->to_json());
 
     return obj;
 }
+std::string BinaryOp::to_string() const
+{
+    std::string res;
+    if (lhs->precedence() < precedence())
+    {
+        res += '(';
+        res += lhs->to_string();
+        res += ')';
+    }
+    else
+    {
+        res = lhs->to_string();
+    }
+
+    res += ' ';
+    res += op_symbol();
+    res += ' ';
+
+    if (rhs->precedence() <= precedence())
+    {
+        res += '(';
+        res += rhs->to_string();
+        res += ')';
+    }
+    else
+    {
+        res += rhs->to_string();
+    }
+    return res;
+}
 
 double Add::evaluate() const { return lhs->evaluate() + rhs->evaluate(); }
-std::string Add::to_string() const { return lhs->to_string() + " + " + rhs->to_string(); }
-std::unique_ptr<JsonNode> Add::to_json() const { return make_json("add"); }
+constexpr int Add::precedence() const { return 10; }
+constexpr std::string_view Add::op_name() const { return "add"; }
+constexpr std::string_view Add::op_symbol() const { return "+"; }
 
 ExprPtr Add::invert_left(ExprPtr y, ExprPtr b) const { return std::make_unique<Subtract>(std::move(y), std::move(b)); }
 ExprPtr Add::invert_right(ExprPtr y, ExprPtr a) const { return std::make_unique<Subtract>(std::move(y), std::move(a)); }
 
 double Subtract::evaluate() const { return lhs->evaluate() - rhs->evaluate(); }
-std::string Subtract::to_string() const { return lhs->to_string() + "-" + rhs->to_string(); }
-std::unique_ptr<JsonNode> Subtract::to_json() const { return make_json("subtract"); }
+constexpr int Subtract::precedence() const { return 10; }
+constexpr std::string_view Subtract::op_name() const { return "subtract"; }
+constexpr std::string_view Subtract::op_symbol() const { return "-"; }
 
 ExprPtr Subtract::invert_left(ExprPtr y, ExprPtr b) const { return std::make_unique<Add>(std::move(y), std::move(b)); }
 
@@ -90,8 +122,9 @@ ExprPtr Subtract::invert_right(ExprPtr y, ExprPtr a) const
 }
 
 double Multiply::evaluate() const { return lhs->evaluate() * rhs->evaluate(); }
-std::string Multiply::to_string() const { return lhs->to_string() + " * " + rhs->to_string(); }
-std::unique_ptr<JsonNode> Multiply::to_json() const { return make_json("multiply"); }
+constexpr int Multiply::precedence() const { return 20; }
+constexpr std::string_view Multiply::op_name() const { return "multiply"; }
+constexpr std::string_view Multiply::op_symbol() const { return "*"; }
 
 ExprPtr Multiply::invert_left(ExprPtr y, ExprPtr b) const
 {
@@ -104,8 +137,9 @@ ExprPtr Multiply::invert_right(ExprPtr y, ExprPtr a) const
 }
 
 double Divide::evaluate() const { return lhs->evaluate() / rhs->evaluate(); }
-std::string Divide::to_string() const { return lhs->to_string() + " / " + rhs->to_string(); }
-std::unique_ptr<JsonNode> Divide::to_json() const { return make_json("divide"); }
+constexpr int Divide::precedence() const { return 20; }
+constexpr std::string_view Divide::op_name() const { return "divide"; }
+constexpr std::string_view Divide::op_symbol() const { return "/"; }
 
 ExprPtr Divide::invert_left(ExprPtr y, ExprPtr b) const
 {
