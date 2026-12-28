@@ -70,6 +70,7 @@ std::unique_ptr<JsonNode> BinaryOp::to_json() const
 
     return obj;
 }
+
 std::string BinaryOp::to_string() const
 {
     std::string res;
@@ -79,10 +80,7 @@ std::string BinaryOp::to_string() const
         res += lhs->to_string();
         res += ')';
     }
-    else
-    {
-        res = lhs->to_string();
-    }
+    else { res = lhs->to_string(); }
 
     res += ' ';
     res += op_symbol();
@@ -94,10 +92,7 @@ std::string BinaryOp::to_string() const
         res += rhs->to_string();
         res += ')';
     }
-    else
-    {
-        res += rhs->to_string();
-    }
+    else { res += rhs->to_string(); }
     return res;
 }
 
