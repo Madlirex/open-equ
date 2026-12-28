@@ -4,10 +4,15 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <unordered_map>
 #include <madjson.h>
 
 namespace ast
 {
+struct Symbol;
+using SymbolPtr = std::shared_ptr<Symbol>;
+using SymbolMap = std::unordered_map<uint64_t, SymbolPtr>;
+
 struct Expression
 {
     virtual ~Expression() = default;
@@ -17,6 +22,8 @@ struct Expression
     [[nodiscard]] constexpr virtual double evaluate() const = 0;
     [[nodiscard]] virtual std::string to_string() const = 0;
     [[nodiscard]] virtual std::unique_ptr<json::JsonNode> to_json() const = 0;
+
+    [[nodiscard]] static std::shared_ptr<Expression> from_json(const json::JsonNode& json, const SymbolMap& symbols);
 };
 
 using ExprPtr = std::shared_ptr<Expression>;
@@ -50,6 +57,8 @@ struct Symbol : Expression
     AST_EXPRESSION_OVERRIDES;
 
     [[nodiscard]] virtual std::unique_ptr<json::JsonObject> to_definition_json() const = 0;
+
+    [[nodiscard]] static std::unique_ptr<Symbol> from_json(const json::JsonNode& json, const SymbolMap& symbols);
 
 protected:
     [[nodiscard]] std::unique_ptr<json::JsonObject> make_definition_json(std::string_view type_name) const;
@@ -91,6 +100,8 @@ struct BinaryOp : Expression
 
     [[nodiscard]] virtual ExprPtr invert_left(ExprPtr y, ExprPtr b) const = 0;
     [[nodiscard]] virtual ExprPtr invert_right(ExprPtr y, ExprPtr a) const = 0;
+
+    [[nodiscard]] static std::unique_ptr<BinaryOp> from_json(const json::JsonNode& json, const SymbolMap& symbols);
 };
 
 #define AST_BINARY_OP_OVERRIDES                                                 \
