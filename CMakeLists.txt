@@ -4,6 +4,9 @@ project(OpenEqu)
 set(CMAKE_CXX_STANDARD 20)
 
 add_executable(open-equ src/main.cpp
-        src/expression.cpp
-        src/expression.hpp)
+        src/ast/expression.cpp
+        src/ast/expression.hpp
+        src/ast/symbol.cpp
+        src/ast/binary_op.cpp
+        src/json/json_helpers.hpp)
 target_link_libraries(open-equ PRIVATE madjson)
