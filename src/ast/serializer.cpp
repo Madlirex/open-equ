@@ -20,4 +20,6 @@ std::unique_ptr<json::JsonArray> serialize_symbols(const SymbolMap& symbols)
 
     return arr;
 }
+
+std::unique_ptr<json::JsonArray> serialize_equations(const std::vector<Equation>& equations) {  }
 }
