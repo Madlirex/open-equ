@@ -21,5 +21,16 @@ std::unique_ptr<json::JsonArray> serialize_symbols(const SymbolMap& symbols)
     return arr;
 }
 
-std::unique_ptr<json::JsonArray> serialize_equations(const std::vector<Equation>& equations) {  }
+std::unique_ptr<json::JsonArray> serialize_equations(const std::vector<Equation>& equations)
+{
+    auto arr = std::make_unique<json::JsonArray>();
+    arr->items.reserve(equations.size());
+
+    for (const auto& equation : equations)
+    {
+        arr->items.push_back(equation.to_json());
+    }
+
+    return arr;
+}
 }
