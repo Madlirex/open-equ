@@ -58,7 +58,7 @@ struct Symbol : Expression
 
     [[nodiscard]] virtual std::unique_ptr<json::JsonObject> to_definition_json() const = 0;
 
-    [[nodiscard]] static std::unique_ptr<Symbol> from_json(const json::JsonNode& json, const SymbolMap& symbols);
+    [[nodiscard]] static std::shared_ptr<Symbol> from_json(const json::JsonObject& obj, const SymbolMap& symbols);
 
 protected:
     [[nodiscard]] std::unique_ptr<json::JsonObject> make_definition_json(std::string_view type_name) const;
@@ -101,7 +101,7 @@ struct BinaryOp : Expression
     [[nodiscard]] virtual ExprPtr invert_left(ExprPtr y, ExprPtr b) const = 0;
     [[nodiscard]] virtual ExprPtr invert_right(ExprPtr y, ExprPtr a) const = 0;
 
-    [[nodiscard]] static std::unique_ptr<BinaryOp> from_json(const json::JsonNode& json, const SymbolMap& symbols);
+    [[nodiscard]] static std::shared_ptr<BinaryOp> from_json(const json::JsonObject& obj, const SymbolMap& symbols);
 };
 
 #define AST_BINARY_OP_OVERRIDES                                                 \
