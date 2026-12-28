@@ -34,10 +34,25 @@ std::unique_ptr<json::JsonArray> serialize_equations(const std::vector<Equation>
     return arr;
 }
 
+SymbolMap deserialize_symbols(const json::JsonArray& json)
+{
+    std::unordered_map<uint64_t, SymbolPtr> map;
+    map.reserve(json.size());
+
+    for (const auto& node : json.items)
+    {
+        auto sym = Symbol::from_definition_json(node->as_object());
+        const auto uid = sym->uid;
+        map.emplace(uid, std::move(sym));
+    }
+
+    return map;
+}
+
 std::vector<Equation> deserialize_equations(const json::JsonArray& json, const SymbolMap& symbols)
 {
     std::vector<Equation> equations;
-    equations.reserve(json.items.size());
+    equations.reserve(json.size());
 
     for (const auto& node : json.items)
     {
