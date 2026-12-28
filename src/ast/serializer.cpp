@@ -2,12 +2,22 @@
 
 #include <memory>
 #include <madjson.h>
+#include <ranges>
+
 #include "expression.hpp"
 
 namespace ast::serializer
 {
 std::unique_ptr<json::JsonArray> serialize_symbols(const SymbolMap& symbols)
 {
+    auto arr = std::make_unique<json::JsonArray>();
+    arr->items.reserve(symbols.size());
 
+    for (const auto& symbol : symbols | std::views::values)
+    {
+        arr->items.push_back(symbol->to_definition_json());
+    }
+
+    return arr;
 }
 }
