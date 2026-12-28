@@ -80,8 +80,13 @@ struct BinaryOp : Expression
 
     explicit BinaryOp(ExprPtr left, ExprPtr right) : lhs(std::move(left)), rhs(std::move(right)) {}
 
+    [[nodiscard]]
+
     [[nodiscard]] virtual ExprPtr invert_left(ExprPtr y, ExprPtr b) const = 0;
     [[nodiscard]] virtual ExprPtr invert_right(ExprPtr y, ExprPtr a) const = 0;
+
+protected:
+    [[nodiscard]] std::unique_ptr<json::JsonObject> make_json(std::string_view op_name) const;
 };
 
 #define AST_BINARY_OP_OVERRIDES                                                 \

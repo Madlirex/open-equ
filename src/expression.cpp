@@ -7,13 +7,23 @@ namespace
 template <typename T>
 void add_field(json::JsonObject& obj, std::string key, T val)
 {
-    obj.fields.emplace(std::move(key), std::make_unique<json::JsonValue<T>>(std::move(val)));
+    if constexpr (std::is_convertible_v<T, std::string_view>)
+    {
+        obj.fields.emplace(std::move(key), std::make_unique<json::JsonValue<std::string>>(std::string(val)));
+    }
+    else if constexpr (std::is_arithmetic_v<T> && !std::is_same_v<T, bool>)
+    {
+        obj.fields.emplace(std::move(key), std::make_unique<json::JsonValue<double>>(static_cast<double>(val)));
+    }
+    else { obj.fields.emplace(std::move(key), std::make_unique<json::JsonValue<T>>(std::move(val))); }
 }
 }
 
 namespace ast
 {
 using namespace json;
+
+//region Non-Op
 
 double Literal::evaluate() const { return value; }
 std::string Literal::to_string() const { return std::to_string(value); }
@@ -44,4 +54,25 @@ std::unique_ptr<JsonObject> Symbol::make_definition_json(const std::string_view 
 
 std::unique_ptr<JsonObject> Constant::to_definition_json() const { return make_definition_json("constant"); }
 std::unique_ptr<JsonObject> Variable::to_definition_json() const { return make_definition_json("variable"); }
+
+//endregion
+
+//region Binary-Op
+
+std::unique_ptr<JsonObject> BinaryOp::make_json(const std::string_view op_name) const
+{
+    auto obj {std::make_unique<JsonObject>()};
+
+    add_field(*obj, "op", std::string(op_name));
+    obj->fields.emplace("lhs", lhs->to_json());
+    obj->fields.emplace("rhs", rhs->to_json());
+
+    return obj;
+}
+
+double Add::evaluate() const { return lhs->evaluate() + rhs->evaluate(); }
+std::string Add::to_string() const { return lhs->to_string() + " + " + rhs->to_string(); }
+std::unique_ptr<JsonNode> Add::to_json() const { return make_json("addition"); }
+
+//endregion
 }
