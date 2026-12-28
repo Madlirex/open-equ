@@ -72,7 +72,10 @@ std::unique_ptr<JsonObject> BinaryOp::make_json(const std::string_view op_name) 
 
 double Add::evaluate() const { return lhs->evaluate() + rhs->evaluate(); }
 std::string Add::to_string() const { return lhs->to_string() + " + " + rhs->to_string(); }
-std::unique_ptr<JsonNode> Add::to_json() const { return make_json("addition"); }
+std::unique_ptr<JsonNode> Add::to_json() const { return make_json("add"); }
+
+ExprPtr Add::invert_left(ExprPtr y, ExprPtr b) const { return std::make_unique<Subtract>(std::move(y), std::move(b)); }
+ExprPtr Add::invert_right(ExprPtr y, ExprPtr a) const { return std::make_unique<Subtract>(std::move(y), std::move(a)); }
 
 //endregion
 }
