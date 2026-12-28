@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <madjson.h>
 
 namespace ast
 {
@@ -12,9 +13,16 @@ struct Expression
     virtual ~Expression() = default;
 
     [[nodiscard]] virtual double evaluate() const = 0;
+    [[nodiscard]] virtual std::string to_string() const = 0;
+    [[nodiscard]] virtual std::unique_ptr<json::JsonNode> to_json() const = 0;
 };
 
 using ExprPtr = std::unique_ptr<Expression>;
+
+#define AST_EXPRESSION_OVERRIDES                            \
+    [[nodiscard]] double evaluate() const override;         \
+    [[nodiscard]] std::string to_string() const override;   \
+    [[nodiscard]] std::unique_ptr<json::JsonNode> to_json() const override
 
 struct Literal : Expression
 {
@@ -69,7 +77,7 @@ struct BinaryOp : Expression
 
 #define AST_BINARY_OP_OVERRIDES                                                 \
     using BinaryOp::BinaryOp;                                                   \
-    [[nodiscard]] double evaluate() const override;                             \
+    AST_EXPRESSION_OVERRIDES;                                                   \
     [[nodiscard]] ExprPtr invert_left(ExprPtr y, ExprPtr b) const override;     \
     [[nodiscard]] ExprPtr invert_right(ExprPtr y, ExprPtr a) const override
 
@@ -94,4 +102,5 @@ struct Divide : BinaryOp
 };
 
 #undef AST_BINARY_OP_OVERRIDES
+#undef AST_EXPRESSION_OVERRIDES
 }
