@@ -1,5 +1,8 @@
 #include "file_utils.hpp"
 
+#include <stdexcept>
+#include <fstream>
+
 namespace fs = std::filesystem;
 
 namespace io
@@ -24,5 +27,26 @@ std::vector<fs::path> get_files_with_extension(const fs::path& dir, std::string_
     else { collect(fs::directory_iterator(dir)); }
 
     return files;
+}
+
+void save_file(const std::filesystem::path& path, std::string_view text)
+{
+    if (path.has_parent_path())
+    {
+        fs::create_directories(path.parent_path());
+    }
+
+    std::ofstream file(path, std::ios::binary);
+    if (!file)
+    {
+        throw std::runtime_error("Failed to open file for writing: " + path.string());
+    }
+
+    file.write(text.data(), static_cast<std::streamsize>(text.size()));
+
+    if (!file)
+    {
+        throw std::runtime_error("Failed while writing to file: " + path.string());
+    }
 }
 }
