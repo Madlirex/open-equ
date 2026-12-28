@@ -8,5 +8,7 @@ add_executable(open-equ src/main.cpp
         src/ast/expression.hpp
         src/ast/symbol.cpp
         src/ast/binary_op.cpp
-        src/json/json_helpers.hpp)
+        src/json/json_helpers.hpp
+        src/ast/serializer.cpp
+        src/ast/serializer.hpp)
 target_link_libraries(open-equ PRIVATE madjson)
