@@ -16,4 +16,12 @@ std::unique_ptr<json::JsonObject> Equation::to_json() const
     obj->fields.emplace("rhs", rhs->to_json());
     return obj;
 }
+
+Equation Equation::from_json(const json::JsonObject& obj, const SymbolMap& symbols)
+{
+    auto lhs = Expression::from_json(obj["lhs"], symbols);
+    auto rhs = Expression::from_json(obj["rhs"], symbols);
+
+    return Equation(std::move(lhs), std::move(rhs));
+}
 }

@@ -33,4 +33,15 @@ std::unique_ptr<json::JsonArray> serialize_equations(const std::vector<Equation>
 
     return arr;
 }
+
+std::vector<Equation> deserialize_equations(const json::JsonArray& json, const SymbolMap& symbols)
+{
+    std::vector<Equation> equations;
+
+    for (const auto& node : json.items)
+    {
+        const auto& obj = json.as_object();
+        Equation equation = Equation();
+    }
+}
 }
