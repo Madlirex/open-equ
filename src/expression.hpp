@@ -19,11 +19,11 @@ struct Expression
     [[nodiscard]] virtual std::unique_ptr<json::JsonNode> to_json() const = 0;
 };
 
-using ExprPtr = std::unique_ptr<Expression>;
+using ExprPtr = std::shared_ptr<Expression>;
 
-#define AST_EXPRESSION_OVERRIDES                            \
-    [[nodiscard]] constexpr double evaluate() const override;         \
-    [[nodiscard]] constexpr std::string to_string() const override;   \
+#define AST_EXPRESSION_OVERRIDES                                            \
+    [[nodiscard]] constexpr double evaluate() const override;               \
+    [[nodiscard]] std::string to_string() const override;                   \
     [[nodiscard]] std::unique_ptr<json::JsonNode> to_json() const override
 
 struct Literal : Expression

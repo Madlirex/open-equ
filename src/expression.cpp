@@ -106,19 +106,19 @@ constexpr int Add::precedence() const { return 10; }
 constexpr std::string_view Add::op_name() const { return "add"; }
 constexpr std::string_view Add::op_symbol() const { return "+"; }
 
-ExprPtr Add::invert_left(ExprPtr y, ExprPtr b) const { return std::make_unique<Subtract>(std::move(y), std::move(b)); }
-ExprPtr Add::invert_right(ExprPtr y, ExprPtr a) const { return std::make_unique<Subtract>(std::move(y), std::move(a)); }
+ExprPtr Add::invert_left(ExprPtr y, ExprPtr b) const { return std::make_shared<Subtract>(std::move(y), std::move(b)); }
+ExprPtr Add::invert_right(ExprPtr y, ExprPtr a) const { return std::make_shared<Subtract>(std::move(y), std::move(a)); }
 
 constexpr double Subtract::evaluate() const { return lhs->evaluate() - rhs->evaluate(); }
 constexpr int Subtract::precedence() const { return 10; }
 constexpr std::string_view Subtract::op_name() const { return "subtract"; }
 constexpr std::string_view Subtract::op_symbol() const { return "-"; }
 
-ExprPtr Subtract::invert_left(ExprPtr y, ExprPtr b) const { return std::make_unique<Add>(std::move(y), std::move(b)); }
+ExprPtr Subtract::invert_left(ExprPtr y, ExprPtr b) const { return std::make_shared<Add>(std::move(y), std::move(b)); }
 
 ExprPtr Subtract::invert_right(ExprPtr y, ExprPtr a) const
 {
-    return std::make_unique<Subtract>(std::move(a), std::move(y));
+    return std::make_shared<Subtract>(std::move(a), std::move(y));
 }
 
 constexpr double Multiply::evaluate() const { return lhs->evaluate() * rhs->evaluate(); }
@@ -128,12 +128,12 @@ constexpr std::string_view Multiply::op_symbol() const { return "*"; }
 
 ExprPtr Multiply::invert_left(ExprPtr y, ExprPtr b) const
 {
-    return std::make_unique<Divide>(std::move(y), std::move(b));
+    return std::make_shared<Divide>(std::move(y), std::move(b));
 }
 
 ExprPtr Multiply::invert_right(ExprPtr y, ExprPtr a) const
 {
-    return std::make_unique<Divide>(std::move(y), std::move(a));
+    return std::make_shared<Divide>(std::move(y), std::move(a));
 }
 
 constexpr double Divide::evaluate() const { return lhs->evaluate() / rhs->evaluate(); }
@@ -143,12 +143,12 @@ constexpr std::string_view Divide::op_symbol() const { return "/"; }
 
 ExprPtr Divide::invert_left(ExprPtr y, ExprPtr b) const
 {
-    return std::make_unique<Multiply>(std::move(y), std::move(b));
+    return std::make_shared<Multiply>(std::move(y), std::move(b));
 }
 
 ExprPtr Divide::invert_right(ExprPtr y, ExprPtr a) const
 {
-    return std::make_unique<Divide>(std::move(a), std::move(y));
+    return std::make_shared<Divide>(std::move(a), std::move(y));
 }
 
 //endregion
