@@ -20,14 +20,8 @@ std::vector<fs::path> get_files_with_extension(const fs::path& dir, std::string_
         }
     };
 
-    if (recursive)
-    {
-        collect(fs::recursive_directory_iterator(dir, fs::directory_options::skip_permission_denied));
-    }
-    else
-    {
-        collect(fs::directory_iterator(dir));
-    }
+    if (recursive) { collect(fs::recursive_directory_iterator(dir, fs::directory_options::skip_permission_denied)); }
+    else { collect(fs::directory_iterator(dir)); }
 
     return files;
 }
