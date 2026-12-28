@@ -59,6 +59,7 @@ struct Symbol : Expression
     [[nodiscard]] virtual std::unique_ptr<json::JsonObject> to_definition_json() const = 0;
 
     [[nodiscard]] static std::shared_ptr<Symbol> from_json(const json::JsonObject& obj, const SymbolMap& symbols);
+    [[nodiscard]] static std::shared_ptr<Symbol> from_definition_json(const json::JsonObject& obj);
 
 protected:
     [[nodiscard]] std::unique_ptr<json::JsonObject> make_definition_json(std::string_view type_name) const;
@@ -68,6 +69,11 @@ private:
     {
         static std::atomic<uint64_t> counter {1};
         return counter.fetch_add(1, std::memory_order::relaxed);
+    }
+
+    static void ensure_min_uid(const uint64_t value) noexcept
+    {
+
     }
 };
 
