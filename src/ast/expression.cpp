@@ -1,6 +1,5 @@
 #include "expression.hpp"
 #include <string>
-#include <utility>
 #include <madjson.h>
 #include <stdexcept>
 #include "../json/json_helpers.hpp"
@@ -35,7 +34,7 @@ std::shared_ptr<Expression> Expression::from_json(const JsonNode& json, const Sy
     throw std::runtime_error("Invalid JSON provided: " + json.to_string());
 }
 
-constexpr double Literal::evaluate() const { return value; }
+double Literal::evaluate() const { return value; }
 std::string Literal::to_string() const { return std::to_string(value); }
 std::unique_ptr<JsonNode> Literal::to_json() const { return std::make_unique<JsonValue<double>>(value); }
 

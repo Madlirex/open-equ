@@ -6,7 +6,7 @@ namespace ast
 {
 using namespace json;
 
-constexpr double Symbol::evaluate() const { return value; }
+double Symbol::evaluate() const { return value; }
 std::string Symbol::to_string() const { return name + (subscript.empty() ? "" : "_" + subscript); }
 
 std::unique_ptr<JsonNode> Symbol::to_json() const

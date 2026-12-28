@@ -19,7 +19,7 @@ struct Expression
 
     [[nodiscard]] constexpr virtual int precedence() const { return 100; }
 
-    [[nodiscard]] constexpr virtual double evaluate() const = 0;
+    [[nodiscard]] virtual double evaluate() const = 0;
     [[nodiscard]] virtual std::string to_string() const = 0;
     [[nodiscard]] virtual std::unique_ptr<json::JsonNode> to_json() const = 0;
 
@@ -29,7 +29,7 @@ struct Expression
 using ExprPtr = std::shared_ptr<Expression>;
 
 #define AST_EXPRESSION_OVERRIDES                                            \
-    [[nodiscard]] constexpr double evaluate() const override;               \
+    [[nodiscard]] double evaluate() const override;               \
     [[nodiscard]] std::string to_string() const override;                   \
     [[nodiscard]] std::unique_ptr<json::JsonNode> to_json() const override
 
@@ -119,7 +119,7 @@ struct BinaryOp : Expression
 
 #define AST_BINARY_OP_OVERRIDES                                                 \
     using BinaryOp::BinaryOp;                                                   \
-    [[nodiscard]] constexpr double evaluate() const override;                   \
+    [[nodiscard]] double evaluate() const override;                   \
     [[nodiscard]] constexpr int precedence() const override;                    \
     [[nodiscard]] constexpr std::string_view op_symbol() const override;        \
     [[nodiscard]] constexpr std::string_view op_name() const override;          \

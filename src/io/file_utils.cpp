@@ -4,7 +4,7 @@ namespace fs = std::filesystem;
 
 namespace io
 {
-std::vector<fs::path> get_files_with_extension(const fs::path& dir, std::string_view extension, bool recursive)
+std::vector<fs::path> get_files_with_extension(const fs::path& dir, std::string_view extension, const bool recursive)
 {
     std::vector<fs::path> files;
 
