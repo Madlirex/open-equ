@@ -71,16 +71,12 @@ private:
         return counter;
     }
 
-    [[nodiscard]] static uint64_t next_uid() noexcept
-    {
-        return uid_counter().fetch_add(1, std::memory_order::relaxed);
-    }
+    [[nodiscard]] static uint64_t next_uid() noexcept { return uid_counter().fetch_add(1, std::memory_order::relaxed); }
 
     static void ensure_min_uid(const uint64_t value) noexcept
     {
         uint64_t current = uid_counter().load(std::memory_order::relaxed);
-        while (current < value && !uid_counter().compare_exchange_weak(current, value, std::memory_order::relaxed))
-        {}
+        while (current < value && !uid_counter().compare_exchange_weak(current, value, std::memory_order::relaxed)) {}
     }
 };
 

@@ -107,5 +107,4 @@ ExprPtr Divide::invert_right(ExprPtr y, ExprPtr a) const
 {
     return std::make_shared<Divide>(std::move(a), std::move(y));
 }
-
 }

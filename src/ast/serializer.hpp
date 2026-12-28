@@ -10,7 +10,6 @@
 
 namespace ast::serializer
 {
-
 using SymbolPtr = std::shared_ptr<Symbol>;
 using SymbolMap = std::unordered_map<uint64_t, SymbolPtr>;
 
@@ -19,5 +18,4 @@ using SymbolMap = std::unordered_map<uint64_t, SymbolPtr>;
 
 [[nodiscard]] SymbolMap deserialize_symbols(const json::JsonArray& json);
 [[nodiscard]] std::vector<Equation> deserialize_equations(const json::JsonArray& json, const SymbolMap& symbols);
-
 }
