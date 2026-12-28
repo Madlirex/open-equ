@@ -1,4 +1,7 @@
 #pragma once
+
+#include <atomic>
+#include <cstdint>
 #include <memory>
 #include <string>
 
@@ -23,6 +26,7 @@ struct Literal : Expression
 
 struct Symbol : Expression
 {
+    uint64_t uid;
     double value;
     std::string name;
     std::string description;
@@ -30,9 +34,16 @@ struct Symbol : Expression
     std::string subscript;
     std::string superscript;
 
-    explicit Symbol(std::string sym_name, const double val) : value(val), name(std::move(sym_name)) {}
+    explicit Symbol(std::string sym_name, const double val) : uid(next_uid()), value(val), name(std::move(sym_name)) {}
 
     [[nodiscard]] double evaluate() const override;
+
+private:
+    [[nodiscard]] static uint64_t next_uid() noexcept
+    {
+        static std::atomic<uint64_t> counter {1};
+        return counter.fetch_add(1, std::memory_order::relaxed);
+    }
 };
 
 struct Variable : Symbol
