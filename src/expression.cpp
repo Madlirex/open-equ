@@ -90,5 +90,13 @@ std::unique_ptr<JsonNode> Multiply::to_json() const { return make_json("multiply
 
 ExprPtr Multiply::invert_left(ExprPtr y, ExprPtr b) const { return std::make_unique<Divide>(std::move(y), std::move(b)); }
 ExprPtr Multiply::invert_right(ExprPtr y, ExprPtr a) const { return std::make_unique<Divide>(std::move(y), std::move(a)); }
+
+double Divide::evaluate() const { return lhs->evaluate() / rhs->evaluate(); }
+std::string Divide::to_string() const { return lhs->to_string() + " / " + rhs->to_string(); }
+std::unique_ptr<JsonNode> Divide::to_json() const { return make_json("divide"); }
+
+ExprPtr Divide::invert_left(ExprPtr y, ExprPtr b) const { return std::make_unique<Multiply>(std::move(y), std::move(b)); }
+ExprPtr Divide::invert_right(ExprPtr y, ExprPtr a) const { return std::make_unique<Divide>(std::move(a), std::move(y)); }
+
 //endregion
 }
