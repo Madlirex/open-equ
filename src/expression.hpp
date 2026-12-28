@@ -21,16 +21,28 @@ struct Literal : Expression
     [[nodiscard]] double evaluate() const override;
 };
 
-struct Variable : Expression
+struct Symbol : Expression
 {
+    double value;
     std::string name;
+    std::string description;
 
     std::string subscript;
     std::string superscript;
 
-    explicit Variable(std::string var_name) : name(std::move(var_name)) {}
+    explicit Symbol(std::string sym_name, const double val) : value(val), name(std::move(sym_name)) {}
 
     [[nodiscard]] double evaluate() const override;
+};
+
+struct Variable : Symbol
+{
+    using Symbol::Symbol;
+};
+
+struct Constant : Symbol
+{
+    using Symbol::Symbol;
 };
 
 struct BinaryOp : Expression
