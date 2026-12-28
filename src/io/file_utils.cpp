@@ -13,9 +13,9 @@ std::vector<fs::path> get_files_with_extension(const fs::path& dir, std::string_
 
     auto collect = [&](auto&& iterator)
     {
-        for (const auto& entry : dir)
+        for (const auto& entry : iterator)
         {
-            if (fs::is_regular_file(entry) && entry.extension() == extension)
+            if (fs::is_regular_file(entry) && entry.path().extension() == extension)
                 files.push_back(entry);
         }
     };
