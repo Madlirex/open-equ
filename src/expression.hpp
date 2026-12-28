@@ -29,7 +29,7 @@ struct Literal : Expression
     double value;
     explicit Literal(const double val) : value(val) {}
 
-    [[nodiscard]] double evaluate() const override;
+    AST_EXPRESSION_OVERRIDES;
 };
 
 struct Symbol : Expression
@@ -44,7 +44,7 @@ struct Symbol : Expression
 
     explicit Symbol(std::string sym_name, const double val) : uid(next_uid()), value(val), name(std::move(sym_name)) {}
 
-    [[nodiscard]] double evaluate() const override;
+    AST_EXPRESSION_OVERRIDES;
 
 private:
     [[nodiscard]] static uint64_t next_uid() noexcept
