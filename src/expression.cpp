@@ -26,11 +26,11 @@ using namespace json;
 
 //region Non-Op
 
-double Literal::evaluate() const { return value; }
+constexpr double Literal::evaluate() const { return value; }
 std::string Literal::to_string() const { return std::to_string(value); }
 std::unique_ptr<JsonNode> Literal::to_json() const { return std::make_unique<JsonValue<double>>(value); }
 
-double Symbol::evaluate() const { return value; }
+constexpr double Symbol::evaluate() const { return value; }
 std::string Symbol::to_string() const { return name + (subscript.empty() ? "" : "_" + subscript); }
 
 std::unique_ptr<JsonNode> Symbol::to_json() const
@@ -101,7 +101,7 @@ std::string BinaryOp::to_string() const
     return res;
 }
 
-double Add::evaluate() const { return lhs->evaluate() + rhs->evaluate(); }
+constexpr double Add::evaluate() const { return lhs->evaluate() + rhs->evaluate(); }
 constexpr int Add::precedence() const { return 10; }
 constexpr std::string_view Add::op_name() const { return "add"; }
 constexpr std::string_view Add::op_symbol() const { return "+"; }
@@ -109,7 +109,7 @@ constexpr std::string_view Add::op_symbol() const { return "+"; }
 ExprPtr Add::invert_left(ExprPtr y, ExprPtr b) const { return std::make_unique<Subtract>(std::move(y), std::move(b)); }
 ExprPtr Add::invert_right(ExprPtr y, ExprPtr a) const { return std::make_unique<Subtract>(std::move(y), std::move(a)); }
 
-double Subtract::evaluate() const { return lhs->evaluate() - rhs->evaluate(); }
+constexpr double Subtract::evaluate() const { return lhs->evaluate() - rhs->evaluate(); }
 constexpr int Subtract::precedence() const { return 10; }
 constexpr std::string_view Subtract::op_name() const { return "subtract"; }
 constexpr std::string_view Subtract::op_symbol() const { return "-"; }
@@ -121,7 +121,7 @@ ExprPtr Subtract::invert_right(ExprPtr y, ExprPtr a) const
     return std::make_unique<Subtract>(std::move(a), std::move(y));
 }
 
-double Multiply::evaluate() const { return lhs->evaluate() * rhs->evaluate(); }
+constexpr double Multiply::evaluate() const { return lhs->evaluate() * rhs->evaluate(); }
 constexpr int Multiply::precedence() const { return 20; }
 constexpr std::string_view Multiply::op_name() const { return "multiply"; }
 constexpr std::string_view Multiply::op_symbol() const { return "*"; }
@@ -136,7 +136,7 @@ ExprPtr Multiply::invert_right(ExprPtr y, ExprPtr a) const
     return std::make_unique<Divide>(std::move(y), std::move(a));
 }
 
-double Divide::evaluate() const { return lhs->evaluate() / rhs->evaluate(); }
+constexpr double Divide::evaluate() const { return lhs->evaluate() / rhs->evaluate(); }
 constexpr int Divide::precedence() const { return 20; }
 constexpr std::string_view Divide::op_name() const { return "divide"; }
 constexpr std::string_view Divide::op_symbol() const { return "/"; }
