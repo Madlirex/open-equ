@@ -1,5 +1,6 @@
 #include "expression.hpp"
 #include <string>
+#include <utility>
 #include <madjson.h>
 
 namespace
@@ -9,7 +10,7 @@ void add_field(json::JsonObject& obj, std::string key, T val)
 {
     if constexpr (std::is_convertible_v<T, std::string_view>)
     {
-        obj.fields.emplace(std::move(key), std::make_unique<json::JsonValue<std::string>>(std::string(val)));
+        obj.fields.emplace(std::move(key), std::make_unique<json::JsonValue<std::string>>(std::string(std::move(val))));
     }
     else if constexpr (std::is_arithmetic_v<T> && !std::is_same_v<T, bool>)
     {
@@ -82,21 +83,39 @@ std::string Subtract::to_string() const { return lhs->to_string() + "-" + rhs->t
 std::unique_ptr<JsonNode> Subtract::to_json() const { return make_json("subtract"); }
 
 ExprPtr Subtract::invert_left(ExprPtr y, ExprPtr b) const { return std::make_unique<Add>(std::move(y), std::move(b)); }
-ExprPtr Subtract::invert_right(ExprPtr y, ExprPtr a) const { return std::make_unique<Subtract>(std::move(a), std::move(y)); }
+
+ExprPtr Subtract::invert_right(ExprPtr y, ExprPtr a) const
+{
+    return std::make_unique<Subtract>(std::move(a), std::move(y));
+}
 
 double Multiply::evaluate() const { return lhs->evaluate() * rhs->evaluate(); }
 std::string Multiply::to_string() const { return lhs->to_string() + " * " + rhs->to_string(); }
 std::unique_ptr<JsonNode> Multiply::to_json() const { return make_json("multiply"); }
 
-ExprPtr Multiply::invert_left(ExprPtr y, ExprPtr b) const { return std::make_unique<Divide>(std::move(y), std::move(b)); }
-ExprPtr Multiply::invert_right(ExprPtr y, ExprPtr a) const { return std::make_unique<Divide>(std::move(y), std::move(a)); }
+ExprPtr Multiply::invert_left(ExprPtr y, ExprPtr b) const
+{
+    return std::make_unique<Divide>(std::move(y), std::move(b));
+}
+
+ExprPtr Multiply::invert_right(ExprPtr y, ExprPtr a) const
+{
+    return std::make_unique<Divide>(std::move(y), std::move(a));
+}
 
 double Divide::evaluate() const { return lhs->evaluate() / rhs->evaluate(); }
 std::string Divide::to_string() const { return lhs->to_string() + " / " + rhs->to_string(); }
 std::unique_ptr<JsonNode> Divide::to_json() const { return make_json("divide"); }
 
-ExprPtr Divide::invert_left(ExprPtr y, ExprPtr b) const { return std::make_unique<Multiply>(std::move(y), std::move(b)); }
-ExprPtr Divide::invert_right(ExprPtr y, ExprPtr a) const { return std::make_unique<Divide>(std::move(a), std::move(y)); }
+ExprPtr Divide::invert_left(ExprPtr y, ExprPtr b) const
+{
+    return std::make_unique<Multiply>(std::move(y), std::move(b));
+}
+
+ExprPtr Divide::invert_right(ExprPtr y, ExprPtr a) const
+{
+    return std::make_unique<Divide>(std::move(a), std::move(y));
+}
 
 //endregion
 }
