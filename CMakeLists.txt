@@ -12,5 +12,7 @@ add_executable(open-equ src/main.cpp
         src/ast/serializer.cpp
         src/ast/serializer.hpp
         src/ast/equation.cpp
-        src/ast/equation.hpp)
+        src/ast/equation.hpp
+        src/io/file_utils.cpp
+        src/io/file_utils.hpp)
 target_link_libraries(open-equ PRIVATE madjson)
