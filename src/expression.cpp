@@ -41,4 +41,7 @@ std::unique_ptr<JsonObject> Symbol::make_definition_json(const std::string_view 
     add_field(*obj, "description", description);
     return obj;
 }
+
+std::unique_ptr<JsonObject> Constant::to_definition_json() const { return make_definition_json("constant"); }
+std::unique_ptr<JsonObject> Variable::to_definition_json() const { return make_definition_json("variable"); }
 }
