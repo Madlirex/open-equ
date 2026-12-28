@@ -42,9 +42,14 @@ struct Symbol : Expression
     std::string subscript;
     std::string superscript;
 
-    explicit Symbol(std::string sym_name, const double val) : uid(next_uid()), value(val), name(std::move(sym_name)) {}
+    explicit Symbol(std::string sym_name, const double val = 0.0) : uid(next_uid()), value(val), name(std::move(sym_name)) {}
 
     AST_EXPRESSION_OVERRIDES;
+
+    [[nodiscard]] virtual std::unique_ptr<json::JsonObject> to_definition_json() const = 0;
+
+protected:
+    [[nodiscard]] std::unique_ptr<json::JsonObject> make_definition_json(std::string_view type_name) const;
 
 private:
     [[nodiscard]] static uint64_t next_uid() noexcept
@@ -57,11 +62,15 @@ private:
 struct Variable : Symbol
 {
     using Symbol::Symbol;
+
+    [[nodiscard]] std::unique_ptr<json::JsonObject> to_definition_json() const override;
 };
 
 struct Constant : Symbol
 {
     using Symbol::Symbol;
+
+    [[nodiscard]] std::unique_ptr<json::JsonObject> to_definition_json() const override;
 };
 
 struct BinaryOp : Expression
