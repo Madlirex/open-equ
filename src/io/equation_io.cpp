@@ -13,7 +13,7 @@ void save_document(const std::filesystem::path& path, const Document& doc)
     const auto obj = std::make_unique<json::JsonObject>();
     obj->fields.emplace("symbols", ast::serializer::serialize_symbols(doc.symbols));
     obj->fields.emplace("equations", ast::serializer::serialize_equations(doc.equations));
-    save_file(path, obj->to_string());
+    save_file(path, obj->to_string(4));
 }
 
 Document load_document(const std::filesystem::path& path)

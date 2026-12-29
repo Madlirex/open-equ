@@ -55,7 +55,7 @@ int main()
     doc.equations.push_back(std::move(eq2));
 
     // 4. Save to disk
-    const std::filesystem::path save_path = "saves/mechanics.json";
+    const std::filesystem::path save_path = "data/mechanics.json";
     io::save_document(save_path, doc);
     std::cout << "Saved document to: " << save_path << "\n\n";
 
