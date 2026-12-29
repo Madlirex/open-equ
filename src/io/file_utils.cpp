@@ -49,4 +49,30 @@ void save_file(const std::filesystem::path& path, std::string_view text)
         throw std::runtime_error("Failed while writing to file: " + path.string());
     }
 }
+
+std::string load_file(const std::filesystem::path& path)
+{
+    std::ifstream file(path, std::ios::binary | std::ios::ate);
+
+    if (!file)
+    {
+        throw std::runtime_error("Failed to open file for reading: " + path.string());
+    }
+
+    const auto size = file.tellg();
+    if (size < 0)
+    {
+        throw std::runtime_error("Failed to determine size of file: " + path.string());
+    }
+
+    std::string content(size, '\0');
+    file.seekg(0, std::ios::beg);
+
+    if (!content.empty() && !file.read(content.data(), size))
+    {
+        throw std::runtime_error("Failed while reading file: " + path.string());
+    }
+
+    return content;
+}
 }
