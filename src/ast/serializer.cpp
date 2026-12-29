@@ -5,6 +5,7 @@
 #include <ranges>
 
 #include "expression.hpp"
+#include "unit.hpp"
 
 namespace ast::serializer
 {
@@ -38,6 +39,25 @@ SymbolMap deserialize_symbols(const json::JsonArray& json)
         auto sym = Symbol::from_definition_json(node->as_object());
         const auto uid = sym->uid;
         map.emplace(uid, std::move(sym));
+    }
+
+    for (const auto& node : json.items)
+    {
+        const auto& obj = node->as_object();
+        if (obj["type"].as_value<std::string>() != "unit")
+        {
+            continue;
+        }
+
+        const auto* base_node = obj.find("in_base_units");
+        if (!base_node || base_node->type == json::NodeType::Null)
+        {
+            continue;
+        }
+
+        const auto uid = std::stoull(obj["uid"].as_value<std::string>());
+        const auto unit = std::dynamic_pointer_cast<Unit>(map.at(uid));
+        unit->in_base_units = Expression::from_json(*base_node, map);
     }
 
     return map;
