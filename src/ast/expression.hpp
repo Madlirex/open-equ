@@ -142,6 +142,16 @@ struct Divide : BinaryOp
     AST_BINARY_OP_OVERRIDES;
 };
 
+struct Power : BinaryOp
+{
+    AST_BINARY_OP_OVERRIDES;
+};
+
+struct Root : BinaryOp
+{
+    AST_BINARY_OP_OVERRIDES;
+};
+
 #undef AST_BINARY_OP_OVERRIDES
 #undef AST_EXPRESSION_OVERRIDES
 }

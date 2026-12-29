@@ -1,6 +1,8 @@
 #include "expression.hpp"
 #include <madjson.h>
 #include <memory>
+#include <cmath>
+
 #include "../json/json_helpers.hpp"
 
 namespace ast
@@ -107,4 +109,11 @@ ExprPtr Divide::invert_right(ExprPtr y, ExprPtr a) const
 {
     return std::make_shared<Divide>(std::move(a), std::move(y));
 }
+
+double Power::evaluate() const { return std::pow(lhs->evaluate(), rhs->evaluate()); }
+constexpr int Power::precedence() const { return 30; }
+constexpr std::string_view Power::op_name() const { return "power"; }
+constexpr std::string_view Power::op_symbol() const { return "^"; }
+ExprPtr Power::invert_left(ExprPtr y, ExprPtr b) const { return std::make_shared<Root>(std::move(y), std::move(b)); }
+ExprPtr Power::invert_right(ExprPtr y, ExprPtr a) const { throw std::logic_error("Logarithm not implemented yet"); }
 }
