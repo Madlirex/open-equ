@@ -31,6 +31,8 @@ std::shared_ptr<BinaryOp> BinaryOp::from_json(const JsonObject& obj, const Symbo
     if (name == "subtract") return std::make_shared<Subtract>(std::move(lhs), std::move(rhs));
     if (name == "multiply") return std::make_shared<Multiply>(std::move(lhs), std::move(rhs));
     if (name == "divide") return std::make_shared<Divide>(std::move(lhs), std::move(rhs));
+    if (name == "power") return std::make_shared<Power>(std::move(lhs), std::move(rhs));
+    if (name == "root") return std::make_shared<Root>(std::move(lhs), std::move(rhs));
 
     throw std::runtime_error("Unknown binary operator: " + name);
 }
