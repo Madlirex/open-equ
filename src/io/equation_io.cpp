@@ -2,14 +2,17 @@
 
 #include <memory>
 #include <madjson.h>
+
+#include "file_utils.hpp"
 #include "../ast/serializer.hpp"
 
 namespace io
 {
 void save_document(const std::filesystem::path& path, const Document& doc)
 {
-    auto obj = std::make_unique<json::JsonObject>();
+    const auto obj = std::make_unique<json::JsonObject>();
     obj->fields.emplace("symbols", ast::serializer::serialize_symbols(doc.symbols));
     obj->fields.emplace("equations", ast::serializer::serialize_equations(doc.equations));
+    save_file(path, obj->to_string());
 }
 }
