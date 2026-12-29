@@ -29,7 +29,7 @@ struct Expression
 using ExprPtr = std::shared_ptr<Expression>;
 
 #define AST_EXPRESSION_OVERRIDES                                            \
-    [[nodiscard]] double evaluate() const override;               \
+    [[nodiscard]] double evaluate() const override;                         \
     [[nodiscard]] std::string to_string() const override;                   \
     [[nodiscard]] std::unique_ptr<json::JsonNode> to_json() const override
 
@@ -90,6 +90,18 @@ struct Variable : Symbol
 struct Constant : Symbol
 {
     using Symbol::Symbol;
+
+    [[nodiscard]] std::unique_ptr<json::JsonObject> to_definition_json() const override;
+};
+
+struct Unit : Symbol
+{
+    ExprPtr in_base_units;
+
+    explicit Unit(std::string unit_symbol, const double scale_to_si = 1.0, ExprPtr base_expr = nullptr) :
+        Symbol(std::move(unit_symbol), scale_to_si), in_base_units(std::move(base_expr)) {}
+
+    [[nodiscard]] bool is_base_unit() const noexcept { return in_base_units == nullptr; }
 
     [[nodiscard]] std::unique_ptr<json::JsonObject> to_definition_json() const override;
 };
