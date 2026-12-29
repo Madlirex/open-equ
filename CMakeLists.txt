@@ -16,5 +16,7 @@ add_executable(open-equ src/main.cpp
         src/io/file_utils.cpp
         src/io/file_utils.hpp
         src/io/equation_io.cpp
-        src/io/equation_io.hpp)
+        src/io/equation_io.hpp
+        src/ast/unit.cpp
+        src/ast/unit.hpp)
 target_link_libraries(open-equ PRIVATE madjson)
