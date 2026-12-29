@@ -41,7 +41,7 @@ void save_file(const std::filesystem::path& path, std::string_view text)
     if (!file) { throw std::runtime_error("Failed while writing to file: " + path.string()); }
 }
 
-std::string load_file(const std::filesystem::path& path)
+std::string read_file(const std::filesystem::path& path)
 {
     std::ifstream file(path, std::ios::binary | std::ios::ate);
 

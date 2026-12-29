@@ -18,7 +18,7 @@ void save_document(const std::filesystem::path& path, const Document& doc)
 
 Document load_document(const std::filesystem::path& path)
 {
-    const auto data = load_file(path);
+    const auto data = read_file(path);
     const auto json_data = json::parse(data);
     const auto& obj = json_data->as_object();
 
