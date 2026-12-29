@@ -1,0 +1,262 @@
+{
+    "equations": [
+        {
+            "lhs": {
+                "uid": "10"
+            },
+            "rhs": {
+                "lhs": {
+                    "uid": "9"
+                },
+                "op": "multiply",
+                "rhs": {
+                    "uid": "8"
+                }
+            }
+        },
+        {
+            "lhs": {
+                "uid": "13"
+            },
+            "rhs": {
+                "lhs": 0.500000,
+                "op": "multiply",
+                "rhs": {
+                    "lhs": {
+                        "uid": "9"
+                    },
+                    "op": "multiply",
+                    "rhs": {
+                        "lhs": {
+                            "uid": "11"
+                        },
+                        "op": "power",
+                        "rhs": 2.000000
+                    }
+                }
+            }
+        },
+        {
+            "lhs": {
+                "uid": "14"
+            },
+            "rhs": {
+                "lhs": {
+                    "lhs": {
+                        "uid": "9"
+                    },
+                    "op": "multiply",
+                    "rhs": {
+                        "uid": "8"
+                    }
+                },
+                "op": "multiply",
+                "rhs": {
+                    "uid": "12"
+                }
+            }
+        }
+    ],
+    "symbols": [
+        {
+            "description": "Gravitational potential energy",
+            "name": "E",
+            "subscript": "p",
+            "superscript": "",
+            "type": "variable",
+            "uid": "14",
+            "unit": {
+                "uid": "7"
+            },
+            "value": 196.200000
+        },
+        {
+            "description": "Kilogram (SI base unit of mass)",
+            "name": "kg",
+            "subscript": "",
+            "superscript": "",
+            "type": "unit",
+            "uid": "1",
+            "unit": null,
+            "value": 1.000000
+        },
+        {
+            "description": "Meter (SI base unit of length)",
+            "name": "m",
+            "subscript": "",
+            "superscript": "",
+            "type": "unit",
+            "uid": "2",
+            "unit": null,
+            "value": 1.000000
+        },
+        {
+            "description": "Second (SI base unit of time)",
+            "name": "s",
+            "subscript": "",
+            "superscript": "",
+            "type": "unit",
+            "uid": "3",
+            "unit": null,
+            "value": 1.000000
+        },
+        {
+            "description": "Meters per second squared (acceleration)",
+            "name": "m/s^2",
+            "subscript": "",
+            "superscript": "",
+            "type": "unit",
+            "uid": "4",
+            "unit": {
+                "lhs": {
+                    "uid": "2"
+                },
+                "op": "divide",
+                "rhs": {
+                    "lhs": {
+                        "uid": "3"
+                    },
+                    "op": "power",
+                    "rhs": 2.000000
+                }
+            },
+            "value": 1.000000
+        },
+        {
+            "description": "Meters per second (velocity)",
+            "name": "m/s",
+            "subscript": "",
+            "superscript": "",
+            "type": "unit",
+            "uid": "5",
+            "unit": {
+                "lhs": {
+                    "uid": "2"
+                },
+                "op": "divide",
+                "rhs": {
+                    "uid": "3"
+                }
+            },
+            "value": 1.000000
+        },
+        {
+            "description": "Newton (SI derived unit of force)",
+            "name": "N",
+            "subscript": "",
+            "superscript": "",
+            "type": "unit",
+            "uid": "6",
+            "unit": {
+                "lhs": {
+                    "lhs": {
+                        "uid": "1"
+                    },
+                    "op": "multiply",
+                    "rhs": {
+                        "uid": "2"
+                    }
+                },
+                "op": "divide",
+                "rhs": {
+                    "lhs": {
+                        "uid": "3"
+                    },
+                    "op": "power",
+                    "rhs": 2.000000
+                }
+            },
+            "value": 1.000000
+        },
+        {
+            "description": "Joule (SI derived unit of energy)",
+            "name": "J",
+            "subscript": "",
+            "superscript": "",
+            "type": "unit",
+            "uid": "7",
+            "unit": {
+                "lhs": {
+                    "uid": "6"
+                },
+                "op": "multiply",
+                "rhs": {
+                    "uid": "2"
+                }
+            },
+            "value": 1.000000
+        },
+        {
+            "description": "Standard acceleration due to gravity",
+            "name": "g",
+            "subscript": "",
+            "superscript": "",
+            "type": "constant",
+            "uid": "8",
+            "unit": {
+                "uid": "4"
+            },
+            "value": 9.810000
+        },
+        {
+            "description": "Mass of the object",
+            "name": "m",
+            "subscript": "",
+            "superscript": "",
+            "type": "variable",
+            "uid": "9",
+            "unit": {
+                "uid": "1"
+            },
+            "value": 10.000000
+        },
+        {
+            "description": "Gravitational force",
+            "name": "F",
+            "subscript": "",
+            "superscript": "",
+            "type": "variable",
+            "uid": "10",
+            "unit": {
+                "uid": "6"
+            },
+            "value": 98.100000
+        },
+        {
+            "description": "Velocity of the object",
+            "name": "v",
+            "subscript": "",
+            "superscript": "",
+            "type": "variable",
+            "uid": "11",
+            "unit": {
+                "uid": "5"
+            },
+            "value": 5.000000
+        },
+        {
+            "description": "Height above ground",
+            "name": "h",
+            "subscript": "",
+            "superscript": "",
+            "type": "variable",
+            "uid": "12",
+            "unit": {
+                "uid": "2"
+            },
+            "value": 2.000000
+        },
+        {
+            "description": "Kinetic energy",
+            "name": "E",
+            "subscript": "k",
+            "superscript": "",
+            "type": "variable",
+            "uid": "13",
+            "unit": {
+                "uid": "7"
+            },
+            "value": 125.000000
+        }
+    ]
+}
