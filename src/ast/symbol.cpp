@@ -21,6 +21,7 @@ std::unique_ptr<JsonObject> Symbol::make_definition_json(const std::string_view 
     auto obj {std::make_unique<JsonObject>()};
     add_field(*obj, "type", std::string(type_name));
     add_field(*obj, "uid", std::to_string(uid));
+    obj->fields.emplace("unit", unit->to_json());
     add_field(*obj, "name", name);
     add_field(*obj, "value", value);
     add_field(*obj, "subscript", subscript);
@@ -60,4 +61,5 @@ std::shared_ptr<Symbol> Symbol::from_definition_json(const JsonObject& obj)
 
 std::unique_ptr<JsonObject> Constant::to_definition_json() const { return make_definition_json("constant"); }
 std::unique_ptr<JsonObject> Variable::to_definition_json() const { return make_definition_json("variable"); }
+std::unique_ptr<JsonObject> Unit::to_definition_json() const { return make_definition_json("unit"); }
 }

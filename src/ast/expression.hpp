@@ -45,14 +45,18 @@ struct Symbol : Expression
 {
     uint64_t uid;
     double value;
+    ExprPtr unit;
+
     std::string name;
     std::string description;
 
     std::string subscript;
     std::string superscript;
 
-    explicit Symbol(std::string sym_name, const double val = 0.0) : uid(next_uid()), value(val),
-                                                                    name(std::move(sym_name)) {}
+    explicit Symbol(std::string sym_name, const double val = 0.0, ExprPtr sym_unit = nullptr) : uid(next_uid()),
+        value(val),
+        unit(std::move(sym_unit)),
+        name(std::move(sym_name)) {}
 
     AST_EXPRESSION_OVERRIDES;
 
@@ -96,12 +100,8 @@ struct Constant : Symbol
 
 struct Unit : Symbol
 {
-    ExprPtr in_base_units;
-
-    explicit Unit(std::string unit_symbol, const double scale_to_si = 1.0, ExprPtr base_expr = nullptr) :
-        Symbol(std::move(unit_symbol), scale_to_si), in_base_units(std::move(base_expr)) {}
-
-    [[nodiscard]] bool is_base_unit() const noexcept { return in_base_units == nullptr; }
+    using Symbol::Symbol;
+    [[nodiscard]] bool is_base_unit() const noexcept { return unit == nullptr; }
 
     [[nodiscard]] std::unique_ptr<json::JsonObject> to_definition_json() const override;
 };

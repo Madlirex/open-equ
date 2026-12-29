@@ -44,12 +44,8 @@ SymbolMap deserialize_symbols(const json::JsonArray& json)
     for (const auto& node : json.items)
     {
         const auto& obj = node->as_object();
-        if (obj["type"].as_value<std::string>() != "unit")
-        {
-            continue;
-        }
 
-        const auto* base_node = obj.find("in_base_units");
+        const auto* base_node = obj.find("unit");
         if (!base_node || base_node->type == json::NodeType::Null)
         {
             continue;
@@ -57,7 +53,7 @@ SymbolMap deserialize_symbols(const json::JsonArray& json)
 
         const auto uid = std::stoull(obj["uid"].as_value<std::string>());
         const auto unit = std::dynamic_pointer_cast<Unit>(map.at(uid));
-        unit->in_base_units = Expression::from_json(*base_node, map);
+        unit->unit = Expression::from_json(*base_node, map);
     }
 
     return map;
