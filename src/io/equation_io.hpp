@@ -9,7 +9,6 @@
 
 namespace io
 {
-
 struct Document
 {
     std::vector<ast::Equation> equations;
@@ -18,5 +17,4 @@ struct Document
 
 void save_document(const std::filesystem::path& path, const Document& doc);
 [[nodiscard]] Document load_document(const std::filesystem::path& path);
-
 }
