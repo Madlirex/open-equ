@@ -124,7 +124,7 @@ int main()
     doc.equations.push_back(std::move(eq_kinetic));
     doc.equations.push_back(std::move(eq_potential));
 
-    const std::filesystem::path save_path = "saves/physics.json";
+    const std::filesystem::path save_path = "data/physics.json";
     io::save_document(save_path, doc);
     std::cout << "Saved physics document to: " << save_path << "\n\n";
 

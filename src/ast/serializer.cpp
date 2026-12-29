@@ -51,8 +51,7 @@ SymbolMap deserialize_symbols(const json::JsonArray& json)
         }
 
         const auto uid = std::stoull(obj["uid"].as_value<std::string>());
-        const auto unit = std::dynamic_pointer_cast<Unit>(map.at(uid));
-        unit->unit = Expression::from_json(*base_node, map);
+        map.at(uid)->unit = Expression::from_json(*base_node, map);
     }
 
     return map;
