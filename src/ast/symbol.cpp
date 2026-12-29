@@ -45,8 +45,8 @@ std::shared_ptr<Symbol> Symbol::from_definition_json(const JsonObject& obj)
     const auto value = obj["value"].as_value<double>();
 
     std::shared_ptr<Symbol> sym;
-    if (name == "constant") { sym = std::make_shared<Constant>(name, value); }
-    else if (name == "variable") { sym = std::make_shared<Variable>(name, value); }
+    if (type == "constant") { sym = std::make_shared<Constant>(name, value); }
+    else if (type == "variable") { sym = std::make_shared<Variable>(name, value); }
     else { throw std::runtime_error("Unexpected type for Symbol: " + type); }
 
     sym->uid = std::stoull(obj["uid"].as_value<std::string>());
