@@ -116,4 +116,11 @@ constexpr std::string_view Power::op_name() const { return "power"; }
 constexpr std::string_view Power::op_symbol() const { return "^"; }
 ExprPtr Power::invert_left(ExprPtr y, ExprPtr b) const { return std::make_shared<Root>(std::move(y), std::move(b)); }
 ExprPtr Power::invert_right(ExprPtr y, ExprPtr a) const { throw std::logic_error("Logarithm not implemented yet"); }
+
+double Root::evaluate() const { return std::pow(lhs->evaluate(), 1.0 / rhs->evaluate()); }
+constexpr int Root::precedence() const { return 30; }
+constexpr std::string_view Root::op_name() const { return "root"; }
+constexpr std::string_view Root::op_symbol() const { return "root"; }
+ExprPtr Root::invert_left(ExprPtr y, ExprPtr b) const { return std::make_shared<Power>(std::move(y), std::move(b)); }
+ExprPtr Root::invert_right(ExprPtr y, ExprPtr a) const { throw std::logic_error("Logarithm not implemented yet"); }
 }
