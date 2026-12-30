@@ -45,10 +45,7 @@ SymbolMap deserialize_symbols(const json::JsonArray& json)
         const auto& obj = node->as_object();
 
         const auto* base_node = obj.find("unit");
-        if (!base_node || base_node->type == json::NodeType::Null)
-        {
-            continue;
-        }
+        if (!base_node || base_node->type == json::NodeType::Null) { continue; }
 
         const auto uid = std::stoull(obj["uid"].as_value<std::string>());
         map.at(uid)->unit = Expression::from_json(*base_node, map);

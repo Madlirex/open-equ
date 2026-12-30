@@ -4,8 +4,8 @@
 #include <vector>
 #include <unordered_map>
 
-#include "../ast/equation.hpp"
-#include "../ast/expression.hpp"
+#include "ast/equation.hpp"
+#include "ast/expression.hpp"
 
 namespace io
 {

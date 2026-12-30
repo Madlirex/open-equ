@@ -29,7 +29,7 @@ std::vector<fs::path> get_files_with_extension(const fs::path& dir, std::string_
     return files;
 }
 
-void save_file(const std::filesystem::path& path, std::string_view text)
+void save_file(const std::filesystem::path& path, const std::string_view text)
 {
     if (path.has_parent_path()) { fs::create_directories(path.parent_path()); }
 

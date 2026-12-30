@@ -7,7 +7,7 @@
 template <typename T>
 void add_field(json::JsonObject& obj, std::string key, T val)
 {
-    if constexpr(std::is_same_v<T, std::nullptr_t>)
+    if constexpr (std::is_same_v<T, std::nullptr_t>)
     {
         obj.fields.emplace(std::move(key), std::make_unique<json::JsonValue<std::nullptr_t>>(nullptr));
     }

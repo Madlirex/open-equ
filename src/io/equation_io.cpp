@@ -4,7 +4,7 @@
 #include <madjson.h>
 
 #include "file_utils.hpp"
-#include "../ast/serializer.hpp"
+#include "ast/serializer.hpp"
 
 namespace io
 {

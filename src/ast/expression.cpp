@@ -2,7 +2,7 @@
 #include <string>
 #include <madjson.h>
 #include <stdexcept>
-#include "../json/json_helpers.hpp"
+#include "json/json_helpers.hpp"
 
 namespace ast
 {

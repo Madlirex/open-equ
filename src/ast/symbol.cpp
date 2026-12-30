@@ -1,6 +1,6 @@
 #include "expression.hpp"
 #include <madjson.h>
-#include "../json/json_helpers.hpp"
+#include "json/json_helpers.hpp"
 
 namespace ast
 {
@@ -21,14 +21,8 @@ std::unique_ptr<JsonObject> Symbol::make_definition_json(const std::string_view 
     auto obj {std::make_unique<JsonObject>()};
     add_field(*obj, "type", std::string(type_name));
     add_field(*obj, "uid", std::to_string(uid));
-    if (unit)
-    {
-        obj->fields.emplace("unit", unit->to_json());
-    }
-    else
-    {
-        add_field(*obj, "unit", nullptr);
-    }
+    if (unit) { obj->fields.emplace("unit", unit->to_json()); }
+    else { add_field(*obj, "unit", nullptr); }
     add_field(*obj, "name", name);
     add_field(*obj, "value", value);
     add_field(*obj, "subscript", subscript);

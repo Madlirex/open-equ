@@ -3,7 +3,7 @@
 #include <memory>
 #include <cmath>
 
-#include "../json/json_helpers.hpp"
+#include "json/json_helpers.hpp"
 
 namespace ast
 {
